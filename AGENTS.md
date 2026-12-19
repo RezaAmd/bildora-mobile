@@ -50,3 +50,11 @@ Read these files before making product or architectural changes:
 
 ## Decisions requiring confirmation
 If a decision affects product scope, API contracts, data persistence, authentication, state management, routing, or a new dependency, explain the options and recommend one before proceeding. Do not make a broad irreversible decision silently.
+
+## Backend API Contract
+
+- The Postman collection in `docs/api/` is the primary API reference for mobile development.
+- Inspect the collection before implementing API integrations.
+- Never assume endpoint URLs, HTTP methods, request payloads, or response structures.
+- If an API operation is missing or ambiguous, report it instead of inventing it.
+- Keep API integration consistent with the actual backend contract.

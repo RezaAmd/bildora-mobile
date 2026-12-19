@@ -1,0 +1,105 @@
+﻿# API Audit Summary
+
+**Document Created:** `docs/api/API_COVERAGE.md` (28KB)
+
+## Key Findings
+
+### Available API Endpoints (14 total)
+
+**Authentication (1)**
+- POST /v1/auth/signin ✅
+
+**Projects (7)**
+- GET /v1/projects ✅
+- GET /v1/projects/{projectId} ✅
+- POST /v1/projects ✅
+- PUT /v1/projects/{projectId} ✅
+- PUT /v1/projects/{projectId}/status ✅
+- GET /v1/projects/types ✅
+- GET /v1/projects/statuses ✅
+
+**Owners (2)**
+- GET /v1/projects/owners ✅
+- POST /v1/projects/owners/bulk ✅
+
+**Contracts (4)**
+- GET /v1/projects/contracts ✅
+- POST /v1/projects/contracts ✅
+- GET /v1/projects/contracts/types ✅
+- GET /v1/projects/contracts/payment-periods ✅
+
+### Critical Missing Features
+
+**Complete Feature Gaps:**
+- Tasks (0 endpoints) ❌
+- Expenses (0 endpoints) ❌
+- Documents (0 endpoints) ❌
+- Resources (0 endpoints) ❌
+- Reports/Overview (0 endpoints) ❌
+
+**Partial Feature Gaps:**
+- Refresh token endpoint ❌
+- Sign-out endpoint ❌
+- Owner edit/delete ❌
+- Contract edit/delete ❌
+
+**Undocumented Concerns:**
+- Pagination support ⚠️
+- File upload mechanism ⚠️
+- Validation error format ⚠️
+- ProjectId context for owners/contracts ⚠️
+
+## Impact on Mobile MVP
+
+### Can Implement Now (~30% of MVP)
+- Authentication (sign-in only, force re-login on expiry)
+- Complete Projects CRUD
+- Project types and statuses
+- Owner list and create
+- Contract list and create
+- Contract types and payment periods
+
+### Blocked Until Backend Ready (~70% of MVP)
+- Tasks management (Priority 1 blocker)
+- Expenses tracking (Priority 1 blocker)
+- Document storage (Priority 2 blocker)
+- Token refresh (Priority 1 for UX)
+- Resources/materials (Priority 3)
+- Project overview dashboard (Priority 3)
+
+## Required Backend Work Before Mobile Launch
+
+### Priority 1: Immediate Blockers (~2-3 weeks)
+1. Tasks API (full CRUD)
+2. Expenses API (full CRUD)
+3. Refresh token endpoint
+
+### Priority 2: MVP Completion (~2 weeks)
+4. Documents API with file upload
+5. Owner/Contract edit and delete endpoints
+6. Validation error responses with Persian messages
+
+### Priority 3: Enhanced Experience (~1-2 weeks)
+7. Pagination for all list endpoints
+8. Project overview/summary endpoint
+9. Resources API
+10. Sign-out endpoint
+
+## Recommendations
+
+1. **Immediate Action:** Backend team prioritizes Tasks and Expenses APIs
+2. **Parallel Work:** Mobile team can start with Projects module while backend develops missing APIs
+3. **API Quality:** Standardize error response structure and add validation examples
+4. **Documentation:** Clarify projectId context for owners/contracts endpoints
+5. **Testing:** Backend should provide error response examples for all endpoints
+
+## Detailed Documentation
+
+See `docs/api/API_COVERAGE.md` for:
+- Complete endpoint specifications
+- Request/response structures
+- Field definitions
+- Error response patterns
+- API ambiguities and inconsistencies
+- Testing recommendations
+- Mobile implementation phasing
